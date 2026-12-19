@@ -30,8 +30,19 @@ int main() {
         cout << "Pasirinkite veiksma: ";
         cin >> veiksmas;
 
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            veiksmas = 0;
+            cout << "Klaida: reikia ivesti skaiciu nuo 1 iki 4." << endl;
+            continue;
+        }
+
         if (veiksmas == 4) {
             cout << "Programa baigta. Viso gero!" << endl;
+        }
+        else if (veiksmas < 1 || veiksmas > 4) {
+            cout << "Neteisingas pasirinkimas. Iveskite skaiciu nuo 1 iki 4." << endl;
         }
         else {
             int valiuta;
@@ -41,6 +52,12 @@ int main() {
             cout << "3 - INR" << endl;
             cout << "Valiuta: ";
             cin >> valiuta;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                valiuta = 0;
+            }
 
             string pavadinimas;
             double bendras = 0, pirkti = 0, parduoti = 0;
@@ -64,9 +81,14 @@ int main() {
                     pirkti = INR_Pirkti;
                     parduoti = INR_Parduoti;
                     break;
+                default:
+                    pavadinimas = "";
             }
 
-            if (veiksmas == 1) {
+            if (pavadinimas == "") {
+                cout << "Neteisingas valiutos pasirinkimas. Iveskite 1, 2 arba 3." << endl;
+            }
+            else if (veiksmas == 1) {
                 cout << "\nKursas:" << endl;
                 cout << "1 EUR = " << bendras << " " << pavadinimas << endl;
                 cout << "1 " << pavadinimas << " = " << 1 / bendras << " EUR" << endl;
@@ -80,7 +102,15 @@ int main() {
                 }
                 cin >> suma;
 
-                if (veiksmas == 2) {
+                if (cin.fail()) {
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    cout << "Klaida: suma turi buti skaicius." << endl;
+                }
+                else if (suma <= 0) {
+                    cout << "Klaida: suma turi buti teigiama." << endl;
+                }
+                else if (veiksmas == 2) {
                     double gauta = suma * pirkti;
                     cout << "\nPradine suma: " << suma << " EUR" << endl;
                     cout << "Valiuta: " << pavadinimas << endl;
